@@ -51,14 +51,6 @@ PRODUCT_PACKAGES += \
     android.hardware.boot-service.payton \
     android.hardware.boot-service.payton.recovery
 
-# Fingerprint
-PRODUCT_PACKAGES += \
-    FingerprintNavigation
-
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/idc/uinput-fpc.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/uinput-fpc.idc \
-    $(LOCAL_PATH)/configs/keylayout/uinput-fpc.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/uinput-fpc.kl
-
 # Gatekeeper
 PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0-impl \
@@ -72,10 +64,6 @@ $(foreach f,$(wildcard $(LOCAL_PATH)/rootdir/etc/init/hw/*.rc),\
 PRODUCT_PACKAGES += \
     android.hardware.keymaster@3.0-impl \
     android.hardware.keymaster@3.0-service
-
-# Lineage Touch HAL
-PRODUCT_PACKAGES += \
-    vendor.lineage.touch-service.sdm660
 
 # NFC
 PRODUCT_PACKAGES += \
@@ -91,10 +79,6 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hce.xml \
     frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.xml \
     frameworks/native/data/etc/com.android.nfc_extras.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.android.nfc_extras.xml \
-
-# PocketMode
-PRODUCT_PACKAGES += \
-    MotoPocketMode
 
 # Recovery
 PRODUCT_COPY_FILES += \
@@ -127,5 +111,6 @@ PRODUCT_PACKAGES_DEBUG += \
     update_engine_client
 
 # Inherit from motorola sdm660-common
+TARGET_HAS_FRONT_FINGERPRINT := true
 TARGET_USES_OEM_AS_VENDOR := true
 $(call inherit-product, device/motorola/sdm660-common/common.mk)
