@@ -75,13 +75,7 @@ blob_fixups: blob_fixups_user_type = {
             lambda m: _displayservice_ping.ljust(len(m.group(0)), b'\x00')),
     'vendor/etc/init/android.hardware.biometrics.fingerprint@2.1-service-payton.rc': blob_fixup()
         .regex_replace('system input', 'system uhid input'),
-    (
-        'vendor/lib/libdualcameraddm.so',
-        'vendor/lib/libmmcamera_hdr_gb_lib.so',
-        'vendor/lib/libvideobokeh.so',
-        'vendor/lib64/libdualcameraddm.so',
-        'vendor/lib64/libvideobokeh.so'
-    ): blob_fixup()
+    'vendor/lib/libmmcamera_hdr_gb_lib.so': blob_fixup()
         .replace_needed('libstdc++.so', 'libstdc++_vendor.so'),
     # Its PDAF workers are started with a pthread_attr_t that is never
     # initialized: a 0-byte stack with no guard page. See

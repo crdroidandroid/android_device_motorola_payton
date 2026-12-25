@@ -49,11 +49,9 @@ vendor/lib/libqomx_jpegdec.so
 vendor/lib/libqomx_jpegenc.so
 vendor/lib/libqomx_jpegenc_pipe.so
 vendor/lib/libremosaic_daemon.so
-vendor/lib/libvideobokeh.so
 vendor/lib/libzaf_algs.so
 vendor/lib/libzaf_core.so
 vendor/lib64/libcdsprpc.so
-vendor/lib64/libvideobokeh.so
 
 # Camera - Chromatix
 vendor/lib/libchromatix_imx386_4k_video_3a.so
@@ -264,7 +262,6 @@ vendor/lib/libchromatix_s5k2l7sa_video_4k.so
 
 # Camera - Firmware
 vendor/firmware/cpp_firmware_v1_10_0.fw
-vendor/firmware/cpp_firmware_v1_12_0.fw
 vendor/firmware/cpp_firmware_v1_1_1.fw
 vendor/firmware/cpp_firmware_v1_1_6.fw
 vendor/firmware/cpp_firmware_v1_2_0.fw
@@ -399,9 +396,7 @@ vendor/lib64/libmmcamera_tintless_bg_pca_algo.so
 # Camera - Postprocessing
 vendor/lib/libS5k2l7Pdaf.so
 vendor/lib/libS5k2l7PdafCamif.so
-vendor/lib/libdualcameraddm.so
 vendor/lib/libmm-qcamera.so
-vendor/lib64/libdualcameraddm.so
 
 # Camera - SCVE
 vendor/lib/libadsp_hvx_callback_skel.so
