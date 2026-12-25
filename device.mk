@@ -22,9 +22,7 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
 
 # Overlays
-DEVICE_PACKAGE_OVERLAYS += \
-    $(LOCAL_PATH)/overlay \
-    $(LOCAL_PATH)/overlay-lineage
+DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 
 # A/B updater
 AB_OTA_POSTINSTALL_CONFIG += \
@@ -57,11 +55,6 @@ TARGET_SCREEN_WIDTH := 1080
 PRODUCT_PACKAGES += \
     android.hardware.boot-service.payton \
     android.hardware.boot-service.payton.recovery
-
-# Camera
-PRODUCT_PACKAGES += \
-    libcamera_media_shim \
-    libcamera_pdaf_shim
 
 # Fingerprint
 PRODUCT_PACKAGES += \

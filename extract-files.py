@@ -85,13 +85,13 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libstdc++.so', 'libstdc++_vendor.so'),
     # Its PDAF workers are started with a pthread_attr_t that is never
     # initialized: a 0-byte stack with no guard page. See
-    # shims/camera_pdaf/camera_pdaf_shim.c.
+    # sdm660-common/shims/camera_pdaf/camera_pdaf_shim.c.
     'vendor/lib/libS5k2l7Pdaf.so': blob_fixup()
         .binary_regex_replace(b'\x00pthread_create\x00', b'\x00camshim_create\x00')
         .add_needed('libcamera_pdaf_shim.so'),
     # It counts the cameras by opening /dev/mediaN right after probing the
     # sensors, before ueventd may have made the nodes. See
-    # shims/camera_media/camera_media_shim.c.
+    # sdm660-common/shims/camera_media/camera_media_shim.c.
     'vendor/lib/libmmcamera_interface.so': blob_fixup()
         .binary_regex_replace(b'\x00__wrap___open_2\x00', b'\x00camshim___open2\x00')
         .add_needed('libcamera_media_shim.so'),
